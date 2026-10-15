@@ -1,5 +1,6 @@
 /*
  * Copyright (c) 2018 Chris Jones <jonesc@macports.org>
+ * Copyright (c) 2026 Frederick H. G. Wright II <fw@fwright.net>
  *
  * Permission to use, copy, modify, and distribute this software for any
  * purpose with or without fee is hereby granted, provided that the above
@@ -65,6 +66,13 @@ extern void *
 memmem(const void *l, size_t l_len, const void *s, size_t s_len);
 __MP__END_DECLS
 #endif /* __MPLS_SDK_SUPPORT_MEMMEM__ */
+
+/* timingsafe_bcmp */
+#if __MPLS_SDK_SUPPORT_TS_BCMP__
+__MP__BEGIN_DECLS
+extern int	timingsafe_bcmp(const void *__b1, const void *__b2, size_t __len);
+__MP__END_DECLS
+#endif /* __MPLS_SDK_SUPPORT_TS_BCMP__ */
 
 #endif /* __DARWIN_C_LEVEL >= __DARWIN_C_FULL */
 
