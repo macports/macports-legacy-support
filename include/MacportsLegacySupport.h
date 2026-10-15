@@ -482,4 +482,8 @@
 #define __MPLS_LIB_SUPPORT_CHKSTK__          (__MPLS_TARGET_OSVER < 101400 \
                                               && __MPLS_APPLE_X86__)
 
+/* timingsafe_bcmp */
+#define __MPLS_SDK_SUPPORT_TS_BCMP__         (__MPLS_SDK_MAJOR < 101200)
+#define __MPLS_LIB_SUPPORT_TS_BCMP__         (__MPLS_TARGET_OSVER < 101200)
+
 #endif /* _MACPORTS_LEGACYSUPPORTDEFS_H_ */
