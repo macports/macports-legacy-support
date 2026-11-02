@@ -29,10 +29,12 @@ mkdir -p "$TMPROOT" || exit $?
 # Run through 'sort' for consistency, so don't bother with nm's sort.
 # Suppress stderr to avoid "no symbols" warnings in empty cases.
 #
+get_syms() {
+  $NM $2 -gp "$1" 2>/dev/null \
+      | grep '^[0-9a-fA-F]' | awk '{print $2 " " $3}'| sort
+}
 for ARCH in $ARCHS; do
-  $NM -arch "$ARCH" -gp "$IN" 2>/dev/null \
-      | grep '^[0-9a-fA-F]' | awk '{print $2 " " $3}'| sort \
-      >"$TMPOUT-$ARCH$OUTEXT" || exit $?
+  get_syms "$IN" "-arch $ARCH" >"$TMPOUT-$ARCH$OUTEXT" || exit $?
 done
 
 # Get complete list of syms for all archs (union of per-arch sets).
@@ -60,6 +62,11 @@ for ARCH in $ARCHS; do
   $COMM -23 "$TMPOUT-$ARCH$OUTEXT" "$OUTROOT-all-only$OUTEXT" \
       >"$OUTROOT-$ARCH-only$OUTEXT" || exit $?
 done
+
+# If ARCHS is empty, just generate the all-only version with arch unspecified
+if [ "$ARCHS" == "" ]; then
+  get_syms "$IN" >"$OUTROOT-all-only$OUTEXT" || exit $?
+fi
 
 if [ "$TMPROOT" == "$DEFTMPROOT" ]; then
  rm -rf "$TMPROOT"
