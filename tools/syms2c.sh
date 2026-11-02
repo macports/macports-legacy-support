@@ -67,8 +67,14 @@ cat >"$OUT" <<EOD
  *
  * Compile with -fno-builtin
  * Linking with -nostdlib is desirable but causes errors on macOS 11+
+EOD
+if [ "$ARCHS" != "" ]; then
+  cat >>"$OUT" <<EOD
  *
  * This version supports architectures: $ARCHS
+EOD
+fi
+cat >>"$OUT" <<EOD
  */
 EOD
 for ARCH in all $ARCHS; do
