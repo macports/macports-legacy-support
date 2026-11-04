@@ -208,6 +208,9 @@
 /* <net/if.h> include <sys/socket.h> */
 #define __MPLS_SDK_NETIF_SOCKET_FIX__         (__MPLS_SDK_MAJOR < 1090)
 
+/* <sys/_types/_mbstate_t.h> not self-contained (needs <sys/_types.h>) */
+#define __MPLS_SDK_MBSTATE_T_FIX__            (__MPLS_SDK_MAJOR < 101000)
+
 /* Bad CMSG_DATA definition in <10.6 <sys/socket.h> */
 #define __MPLS_SDK_CMSG_DATA_FIX__            (__MPLS_SDK_MAJOR < 1060)
 

@@ -203,6 +203,11 @@ Wrapped headers and replaced functions are:
     <td>OSX10.11</td>
   </tr>
   <tr>
+    <td><code>sys/_types/_mbstate_t.h</code></td>
+    <td>Made self-contained (includes <code>sys/_types.h</code>), as expected by current libc++</td>
+    <td>OSX10.9</td>
+  </tr>
+  <tr>
     <td><code>sys/aio.h</code></td>
     <td>Adjusts includes and defines to match SDK 10.5+</td>
     <td>OSX10.4</td>
