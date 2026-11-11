@@ -36,13 +36,13 @@
  * 26.x+ with a <12.x SDK.
  */
 
+#include <_macports_extras/sdkversion.h>
+
 #ifdef _MACPORTS_LEGACY_MIN_EARLY_SDK_ALLOWED
 
 #include <_macports_extras/targetos.h>
 
 #if __MPLS_TARGET_OSVER >= 101500 && __MPLS_TARGET_OSVER < 110000
-
-#include <_macports_extras/sdkversion.h>
 
 #if __MPLS_SDK_MAJOR < 101200
 
@@ -62,6 +62,28 @@ typedef __darwin_uuid_t uuid_t;
 #endif  /* 26.x+ target */
 
 #endif  /* Older SDK allowed */
+
+/*
+ * This header doesn't have the align issue, but it's an undeclared
+ * prerequisite for IOMacOSVideo.h, and we also have a wrapper for it
+ * to fix some warnings.
+ */
+#include <IOKit/graphics/IOGraphicsTypes.h>
+
+#include <IOKit/ndrvsupport/IOMacOSTypes.h>
+#include <IOKit/ndrvsupport/IOMacOSVideo.h>
+
+/* The SCSI header needs to be tested separately due to type conflicts. */
+#if 0
+  #include <IOKit/scsi/SCSICmds_MODE_Definitions.h>
+#endif
+
+#include <IOKit/storage/IOAppleLabelScheme.h>
+#include <IOKit/storage/IOApplePartitionScheme.h>
+#include <IOKit/storage/IOCDTypes.h>
+#include <IOKit/storage/IODVDTypes.h>
+#include <IOKit/storage/IOFDiskPartitionScheme.h>
+#include <IOKit/storage/IOGUIDPartitionScheme.h>
 
 #include <IOKit/usb/USB.h>
 
