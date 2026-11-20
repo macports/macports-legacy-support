@@ -562,6 +562,44 @@ $(patsubst %.o,%.S,$(MANTESTOBJS_CPP)): \
     $(TESTBINDIR)/%.S: $(MANTESTDIR)/%.cpp $(ALLHEADERS) | $(TESTBINDIR)
 	$(CXX) -S -I$(SRCINCDIR) $(ALLCXXFLAGS) $< -o $@
 
+# Rules to make preprocessor expansions from tests (not used in normal builds)
+
+$(patsubst %.o,%.etxt,$(TESTOBJS_C)): $(TESTBINDIR)/%.etxt: $(TESTDIR)/%.c \
+    $(ALLHEADERS) | $(TESTBINDIR)
+	$(CC) -E -std=$(TESTCSTD) -I$(SRCINCDIR) $(TESTCFLAGS) $< -o $@
+
+$(patsubst %.o,%.dmtxt,$(TESTOBJS_C)): $(TESTBINDIR)/%.dmtxt: $(TESTDIR)/%.c \
+    $(ALLHEADERS) | $(TESTBINDIR)
+	$(CC) -E -dM -std=$(TESTCSTD) -I$(SRCINCDIR) $(TESTCFLAGS) $< -o $@
+
+$(patsubst %.o,%.etxt,$(XTESTOBJS_NGL)): \
+    $(TESTBINDIR)/%.etxt: $(XTESTDIR)/%.c $(ALLHEADERS) | $(TESTBINDIR)
+	$(CC) -E -std=$(TESTCSTD) -fno-builtin -I$(SRCINCDIR) $(TESTCFLAGS) $< -o $@
+
+$(patsubst %.o,%.dmtxt,$(XTESTOBJS_NGL)): \
+    $(TESTBINDIR)/%.dmtxt: $(XTESTDIR)/%.c $(ALLHEADERS) | $(TESTBINDIR)
+	$(CC) -E -dM -std=$(TESTCSTD) -fno-builtin -I$(SRCINCDIR) $(TESTCFLAGS) \
+	$< -o $@
+
+$(patsubst %.o,%.etxt,$(XTESTOBJS_GL)): \
+    $(TESTBINDIR)/%.etxt: $(XTESTDIR)/%.c $(ALLHEADERS) | $(TESTBINDIR)
+	$(CC) -E -std=$(TESTCSTD) -I$(SRCINCDIR) $(TESTCFLAGS) -Wno-undef $< -o $@
+
+$(patsubst %.o,%.dmtxt,$(XTESTOBJS_GL)): \
+    $(TESTBINDIR)/%.dmtxt: $(XTESTDIR)/%.c $(ALLHEADERS) | $(TESTBINDIR)
+	$(CC) -E -dM -std=$(TESTCSTD) -I$(SRCINCDIR) $(TESTCFLAGS) -Wno-undef \
+	$< -o $@
+
+$(patsubst %.o,%.sdmtxt,$(TESTOBJS_C) $(XTESTOBJS_C)): \
+    $(TESTBINDIR)/%.sdmtxt: $(TESTBINDIR)/%.dmtxt
+	sort $< -o $@
+
+$(patsubst $(TESTBINPREFIX)%,hdrs_%,$(TESTPRGS)): \
+	hdrs_%: $(TESTBINPREFIX)%.etxt $(TESTBINPREFIX)%.sdmtxt
+
+$(patsubst $(XTESTBINPREFIX)%,xhdrs_%,$(XTESTPRGS)): \
+	xhdrs_%: $(XTESTBINPREFIX)%.etxt $(XTESTBINPREFIX)%.sdmtxt
+
 # Rules for test executables
 
 $(TESTPRGS): %: %.o $(BUILDDLIBPATH)
