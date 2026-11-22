@@ -35,6 +35,17 @@
 #ifndef __IOMACOSVIDEO__
 #define __IOMACOSVIDEO__
 
+/*
+ * NOTICE: This file was modified in November 2026 to allow
+ * for use as a supporting file for MacPorts legacy support library.
+ *
+ * The original file was taken from Apple's MacOSX10.4 SDK.
+ *
+ * Changes include:
+ *   Replacing the alignment pragmas for better compiler compatibility
+ *   Adding defined() checks to PRAGMA_xxx tests to avoid warnings
+ */
+
 #ifdef IOKIT
 
 #define PRAGMA_STRUCT_ALIGN 1
@@ -49,7 +60,7 @@
 
 #endif /* IOKIT */
 
-#if PRAGMA_ONCE
+#if defined(PRAGMA_ONCE) && PRAGMA_ONCE
 #pragma once
 #endif
 
@@ -57,15 +68,19 @@
 extern "C" {
 #endif
 
-#if PRAGMA_IMPORT
+#if defined(PRAGMA_IMPORT) && PRAGMA_IMPORT
 #pragma import on
 #endif
 
+/*
+ * These conditionals don't seem to be useful in practice, so we just
+ * overwrite the one case that's actually used with what currently works.
+ */
 #if PRAGMA_STRUCT_ALIGN
-    #pragma options align=mac68k
-#elif PRAGMA_STRUCT_PACKPUSH
+    #pragma pack(push, 2)  /* Was align=mac68k */
+#elif defined(PRAGMA_STRUCT_PACKPUSH) && PRAGMA_STRUCT_PACKPUSH
     #pragma pack(push, 2)
-#elif PRAGMA_STRUCT_PACK
+#elif defined(PRAGMA_STRUCT_PACK) && PRAGMA_STRUCT_PACK
     #pragma pack(2)
 #endif
 
@@ -1380,16 +1395,16 @@ typedef struct VDConfigurationRec       VDConfigurationRec;
 typedef VDConfigurationRec *            VDConfigurationPtr;
 
 #if PRAGMA_STRUCT_ALIGN
-    #pragma options align=reset
-#elif PRAGMA_STRUCT_PACKPUSH
     #pragma pack(pop)
-#elif PRAGMA_STRUCT_PACK
+#elif defined(PRAGMA_STRUCT_PACKPUSH) && PRAGMA_STRUCT_PACKPUSH
+    #pragma pack(pop)
+#elif defined(PRAGMA_STRUCT_PACK) && PRAGMA_STRUCT_PACK
     #pragma pack()
 #endif
 
 #ifdef PRAGMA_IMPORT_OFF
 #pragma import off
-#elif PRAGMA_IMPORT
+#elif defined(PRAGMA_IMPORT) && PRAGMA_IMPORT
 #pragma import reset
 #endif
 

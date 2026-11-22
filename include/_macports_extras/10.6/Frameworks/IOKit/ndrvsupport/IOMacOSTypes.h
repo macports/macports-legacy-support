@@ -52,6 +52,16 @@
 #define _IOKIT_IOMACOSTYPES_H
 #ifndef __MACTYPES__
 
+/*
+ * NOTICE: This file was modified in November 2026 to allow
+ * for use as a supporting file for MacPorts legacy support library.
+ *
+ * The original file was taken from Apple's MacOSX10.4 SDK.
+ *
+ * Changes include:
+ *   Replacing the alignment pragmas for better compiler compatibility
+ */
+
 #include <IOKit/IOTypes.h>
 
 #ifdef __cplusplus
@@ -59,7 +69,7 @@ extern "C" {
 #endif
 
 #ifndef __LP64__
-#pragma options align=mac68k
+#pragma pack(push, 2)  /* Was align=mac68k */
 #endif
 
 #ifndef NULL
@@ -343,7 +353,7 @@ typedef DriverDescription *                     DriverDescriptionPtr;
 
 
 #ifndef __LP64__
-#pragma options align=reset
+#pragma pack(pop)
 #endif
 
 #ifdef __cplusplus
@@ -359,7 +369,7 @@ extern "C" {
 #endif
 
 #ifndef __LP64__
-#pragma options align=mac68k
+#pragma pack(push, 2)  /* Was align=mac68k */
 #endif
 
 struct RGBColor {
@@ -429,7 +439,7 @@ enum {
 /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
 
 #ifndef __LP64__
-#pragma options align=reset
+#pragma pack(pop)
 #endif
 
 #ifdef __cplusplus
