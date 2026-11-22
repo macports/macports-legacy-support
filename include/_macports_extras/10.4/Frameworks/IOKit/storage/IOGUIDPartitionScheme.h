@@ -28,6 +28,16 @@
 #ifndef _IOGUIDPARTITIONSCHEME_H
 #define _IOGUIDPARTITIONSCHEME_H
 
+/*
+ * NOTICE: This file was modified in November 2026 to allow
+ * for use as a supporting file for MacPorts legacy support library.
+ *
+ * The original file was taken from Apple's MacOSX10.4 SDK.
+ *
+ * Changes include:
+ *   Replacing the alignment pragmas for better compiler compatibility
+ */
+
 #include <IOKit/IOTypes.h>
 
 /*
@@ -42,7 +52,7 @@
 
 #include <uuid/uuid.h>
 
-#pragma pack(8)        /* (enable 64-bit struct packing for gpt_hdr, gpt_ent) */
+#pragma pack(push, 8)  /* (enable 64-bit struct packing for gpt_hdr, gpt_ent) */
 
 /* Partition map. */
 
@@ -89,6 +99,6 @@ struct gpt_ent
 
 #define GPT_ENT_ATTR_PLATFORM 0x00000001
 
-#pragma options align=reset              /* (reset to default struct packing) */
+#pragma pack(pop)                        /* (reset to default struct packing) */
 
 #endif /* !_IOGUIDPARTITIONSCHEME_H */

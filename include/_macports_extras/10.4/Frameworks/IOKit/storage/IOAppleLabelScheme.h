@@ -28,6 +28,16 @@
 #ifndef _IOAPPLELABELSCHEME_H
 #define _IOAPPLELABELSCHEME_H
 
+/*
+ * NOTICE: This file was modified in November 2026 to allow
+ * for use as a supporting file for MacPorts legacy support library.
+ *
+ * The original file was taken from Apple's MacOSX10.4 SDK.
+ *
+ * Changes include:
+ *   Replacing the alignment pragmas for better compiler compatibility
+ */
+
 #include <IOKit/IOTypes.h>
 
 /*
@@ -40,7 +50,7 @@
  * Apple Label Scheme Definitions
  */
 
-#pragma pack(8)              /* (enable 64-bit struct packing for applelabel) */
+#pragma pack(push, 8)        /* (enable 64-bit struct packing for applelabel) */
 
 /* Label scheme. */
 
@@ -68,6 +78,6 @@ struct applelabel
 
 #define AL_FLAG_DEFAULT 0x00000000
 
-#pragma options align=reset              /* (reset to default struct packing) */
+#pragma pack(pop)                        /* (reset to default struct packing) */
 
 #endif /* !_IOAPPLELABELSCHEME_H */

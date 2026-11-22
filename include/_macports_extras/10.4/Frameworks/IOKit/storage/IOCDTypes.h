@@ -24,10 +24,20 @@
 #ifndef	_IOCDTYPES_H
 #define	_IOCDTYPES_H
 
+/*
+ * NOTICE: This file was modified in November 2026 to allow
+ * for use as a supporting file for MacPorts legacy support library.
+ *
+ * The original file was taken from Apple's MacOSX10.4 SDK.
+ *
+ * Changes include:
+ *   Replacing the alignment pragmas for better compiler compatibility
+ */
+
 #include <IOKit/IOTypes.h>
 #include <libkern/OSByteOrder.h>
 
-#pragma pack(1)                              /* (enable 8-bit struct packing) */
+#pragma pack(push, 1)                        /* (enable 8-bit struct packing) */
 
 /*
  * Minutes, Seconds, Frames (M:S:F)
@@ -485,6 +495,6 @@ struct CDTrackInfo
 };
 typedef struct CDTrackInfo CDTrackInfo;
 
-#pragma options align=reset              /* (reset to default struct packing) */
+#pragma pack(pop)                        /* (reset to default struct packing) */
 
 #endif /* _IOCDTYPES_H */
