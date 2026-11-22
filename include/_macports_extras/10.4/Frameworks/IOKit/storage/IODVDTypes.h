@@ -24,9 +24,19 @@
 #ifndef	_IODVDTYPES_H
 #define	_IODVDTYPES_H
 
+/*
+ * NOTICE: This file was modified in November 2026 to allow
+ * for use as a supporting file for MacPorts legacy support library.
+ *
+ * The original file was taken from Apple's MacOSX10.4 SDK.
+ *
+ * Changes include:
+ *   Replacing the alignment pragmas for better compiler compatibility
+ */
+
 #include <IOKit/IOTypes.h>
 
-#pragma pack(1)                              /* (enable 8-bit struct packing) */
+#pragma pack(push, 1)                        /* (enable 8-bit struct packing) */
 
 /*
  *	The following CPRM Information is taken from Mt. Fuji
@@ -415,6 +425,6 @@ typedef enum DVDMediaType DVDMediaType;
 #define kDVDSpeedMin 0x0546
 #define kDVDSpeedMax 0xFFFF
 
-#pragma options align=reset              /* (reset to default struct packing) */
+#pragma pack(pop)                        /* (reset to default struct packing) */
 
 #endif /* _IODVDTYPES_H */

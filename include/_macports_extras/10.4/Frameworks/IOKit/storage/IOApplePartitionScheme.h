@@ -28,6 +28,16 @@
 #ifndef _IOAPPLEPARTITIONSCHEME_H
 #define _IOAPPLEPARTITIONSCHEME_H
 
+/*
+ * NOTICE: This file was modified in November 2026 to allow
+ * for use as a supporting file for MacPorts legacy support library.
+ *
+ * The original file was taken from Apple's MacOSX10.4 SDK.
+ *
+ * Changes include:
+ *   Replacing the alignment pragmas for better compiler compatibility
+ */
+
 #include <IOKit/IOTypes.h>
 
 /*
@@ -40,7 +50,7 @@
  * Apple Partition Map Definitions
  */
 
-#pragma pack(2)     /* (enable 16-bit struct packing for dpme, DDMap, Block0) */
+#pragma pack(push, 2)  /* (enable 16-bit struct packing for dpme, DDMap, Block0) */
 
 /* Structure constants. */
 
@@ -117,6 +127,6 @@ typedef struct Block0
 #define DPME_FLAGS_OS_SPECIFIC_1  0x00000100                   /* (bit 8)     */
 #define DPME_FLAGS_RESERVED_2     0xFFFFFE00                   /* (bit 9..31) */
 
-#pragma options align=reset              /* (reset to default struct packing) */
+#pragma pack(pop)                        /* (reset to default struct packing) */
 
 #endif /* !_IOAPPLEPARTITIONSCHEME_H */

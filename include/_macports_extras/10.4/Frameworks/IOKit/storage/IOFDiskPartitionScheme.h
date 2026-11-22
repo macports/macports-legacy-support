@@ -28,6 +28,16 @@
 #ifndef _IOFDISKPARTITIONSCHEME_H
 #define _IOFDISKPARTITIONSCHEME_H
 
+/*
+ * NOTICE: This file was modified in November 2026 to allow
+ * for use as a supporting file for MacPorts legacy support library.
+ *
+ * The original file was taken from Apple's MacOSX10.4 SDK.
+ *
+ * Changes include:
+ *   Replacing the alignment pragmas for better compiler compatibility
+ */
+
 #include <IOKit/IOTypes.h>
 
 /*
@@ -40,7 +50,7 @@
  * FDisk Partition Map Definitions
  */
 
-#pragma pack(2)   /* (enable 16-bit struct packing for fdisk_part, disk_blk0) */
+#pragma pack(push, 2)  /* (enable 16-bit struct packing for fdisk_part, disk_blk0) */
 
 /* Structure constants. */
 
@@ -99,6 +109,6 @@ struct disk_blk0
 #define FDISK_PARTITION_TYPE_AF "Apple_HFS"
 #define FDISK_PARTITION_TYPE_FD "Linux_RAID"
 
-#pragma options align=reset              /* (reset to default struct packing) */
+#pragma pack(pop)                        /* (reset to default struct packing) */
 
 #endif /* !_IOFDISKPARTITIONSCHEME_H */
