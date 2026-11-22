@@ -52,13 +52,23 @@
 #define _IOKIT_IOMACOSTYPES_H
 #ifndef __MACTYPES__
 
+/*
+ * NOTICE: This file was modified in November 2026 to allow
+ * for use as a supporting file for MacPorts legacy support library.
+ *
+ * The original file was taken from Apple's MacOSX10.4 SDK.
+ *
+ * Changes include:
+ *   Replacing the alignment pragmas for better compiler compatibility
+ */
+
 #include <IOKit/IOTypes.h>
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-#pragma options align=mac68k
+#pragma pack(push, 2)  /* Was align=mac68k */
 
 #ifndef NULL
 #if !defined(__cplusplus) && (defined(__SC__) || defined(THINK_C))
@@ -338,7 +348,7 @@ typedef struct DriverDescription	DriverDescription;
 typedef DriverDescription *			DriverDescriptionPtr;
 
 
-#pragma options align=reset
+#pragma pack(pop)
 
 #ifdef __cplusplus
 }
@@ -352,7 +362,7 @@ typedef DriverDescription *			DriverDescriptionPtr;
 extern "C" {
 #endif
 
-#pragma options align=mac68k
+#pragma pack(push, 2)  /* Was align=mac68k */
 
 struct RGBColor {
  unsigned short red;                /*magnitude of red component*/
@@ -383,7 +393,7 @@ struct GammaTbl {
 typedef struct GammaTbl     GammaTbl;
 typedef GammaTbl            *GammaTblPtr;
 
-#pragma options align=reset
+#pragma pack(pop)
 
 #ifdef __cplusplus
 }

@@ -35,7 +35,21 @@
 #ifndef __IOMACOSVIDEO__
 #define __IOMACOSVIDEO__
 
+/*
+ * NOTICE: This file was modified in November 2026 to allow
+ * for use as a supporting file for MacPorts legacy support library.
+ *
+ * The original file was taken from Apple's MacOSX10.4 SDK.
+ *
+ * Changes include:
+ *   Replacing the alignment pragmas for better compiler compatibility
+ *   Avoiding conflicting redefinition of PRAGMA_STRUCT_ALIGN
+ */
+
+#ifndef PRAGMA_STRUCT_ALIGN
 #define PRAGMA_STRUCT_ALIGN 1
+#endif
+
 #define FOUR_CHAR_CODE(x)           (x)
 #include <IOKit/ndrvsupport/IOMacOSTypes.h>
 
@@ -44,7 +58,7 @@ extern "C" {
 #endif
 
 #ifndef __LP64__
-#pragma options align=mac68k
+#pragma pack(push, 2)  /* Was align=mac68k */
 #endif
 
 enum {
@@ -1380,7 +1394,7 @@ typedef VDConfigurationFeatureListRec *        VDConfigurationFeatureListRecPtr;
 
 
 #ifndef __LP64__
-#pragma options align=reset
+#pragma pack(pop)
 #endif
 
 #ifdef __cplusplus
