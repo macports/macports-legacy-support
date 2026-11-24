@@ -27,13 +27,23 @@
 #ifndef _IOKIT_SCSI_CMDS_MODE_DEFINITIONS_H_
 #define _IOKIT_SCSI_CMDS_MODE_DEFINITIONS_H_
 
+/*
+ * NOTICE: This file was modified in November 2026 to allow
+ * for use as a supporting file for MacPorts legacy support library.
+ *
+ * The original file was taken from Apple's MacOSX10.4 SDK.
+ *
+ * Changes include:
+ *   Replacing the alignment pragmas for better compiler compatibility
+ */
+
 #if KERNEL
 #include <IOKit/IOTypes.h>
 #else
 #include <CoreFoundation/CoreFoundation.h>
 #endif
 
-#pragma pack(1)
+#pragma pack(push, 1)
 
 struct SPCModeParameterHeader6
 {
@@ -329,6 +339,6 @@ enum
 	kSBCModePageCaching_FSW_Mask	= (1 << kSBCModePageCaching_FSW_Bit)
 };
 
-#pragma options align=reset
+#pragma pack(pop)
 
 #endif	/* _IOKIT_SCSI_CMDS_MODE_DEFINITIONS_H_ */
