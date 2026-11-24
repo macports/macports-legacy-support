@@ -16,8 +16,20 @@
 #ifndef __MACTYPES__
 #define __MACTYPES__
 
+/*
+ * NOTICE: This file was modified in November 2026 to allow
+ * for use as a supporting file for MacPorts legacy support library.
+ *
+ * The original file was taken from Apple's MacOSX10.4 SDK.
+ *
+ * Changes include:
+ *   Replacing the alignment pragmas for better compiler compatibility
+ *   Adjusting the ConditionalMacros include path to accomodate this location.
+ */
+
 #ifndef __CONDITIONALMACROS__
-#include <CarbonCore/ConditionalMacros.h>
+#include \
+  <CoreServices/../Frameworks/CarbonCore.framework/Headers/ConditionalMacros.h>
 #endif
 
 #include <stdbool.h>
@@ -33,7 +45,7 @@
 extern "C" {
 #endif
 
-#pragma options align=mac68k
+#pragma pack(push, 2)  /* Was align=mac68k */
 
 
 /*
@@ -745,7 +757,7 @@ SysBreakFunc(ConstStr255Param debuggerMsg)                    AVAILABLE_MAC_OS_X
 #endif
 
 
-#pragma options align=reset
+#pragma pack(pop)
 
 #ifdef __cplusplus
 }
