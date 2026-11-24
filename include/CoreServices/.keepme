@@ -1,0 +1,2 @@
+Make git keep this otherwise empty directory, for use in include paths.
+E.g.: #include <CoreServices/../Frameworks/...>
