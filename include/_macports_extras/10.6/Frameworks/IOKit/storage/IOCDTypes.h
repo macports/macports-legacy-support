@@ -24,6 +24,16 @@
 #ifndef	_IOCDTYPES_H
 #define	_IOCDTYPES_H
 
+/*
+ * NOTICE: This file was modified in November 2026 to allow
+ * for use as a supporting file for MacPorts legacy support library.
+ *
+ * The original file was taken from Apple's MacOSX10.4 SDK.
+ *
+ * Changes include:
+ *   Correcting the CDMediaType typedef to fix a warning.
+ */
+
 #include <IOKit/IOTypes.h>
 #include <libkern/OSByteOrder.h>
 
@@ -240,7 +250,7 @@ typedef enum
  * Media Types
  */
 
-typedef enum
+enum
 {
     kCDMediaTypeUnknown      = 0x0100,
     kCDMediaTypeROM          = 0x0102, /* CD-ROM */
