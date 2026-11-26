@@ -24,11 +24,9 @@
  *
  * Another issue with this header in 10.5-10.7 is that it includes a
  * statement of the form "typedef enum { ... };", where the "typedef" portion
- * is superfluous.  This provokes warnings from pretty much all compilers,
- * though it's suppressible in clang.  If there's a way to suppress it
- * in GCC, that's not currently known (and multiple suggestions are known
- * not to work).  So we suppress it in the clang case and live with the
- * warning in the GCC case.
+ * is superfluous.  This provokes warnings from pretty much all compilers.
+ * Since we're already supplying an edited header for 10.4, we do the same
+ * thing for 10.5-10.7 (only two versions), with the typedef fixed.
  */
 
 /* Do our SDK-related setup */
@@ -36,17 +34,10 @@
 
 #if __MPLS_SDK_MAJOR < 1050
   #include <_macports_extras/10.4/Frameworks/IOKit/storage/IOCDTypes.h>
+#elif __MPLS_SDK_MAJOR < 1060
+  #include <_macports_extras/10.5/Frameworks/IOKit/storage/IOCDTypes.h>
+#elif __MPLS_SDK_MAJOR < 1080
+  #include <_macports_extras/10.6/Frameworks/IOKit/storage/IOCDTypes.h>
 #else
-
-  #if __MPLS_SDK_MAJOR < 1080 && defined(__clang__)
-    #pragma clang diagnostic push
-    #pragma clang diagnostic ignored "-Wmissing-declarations"
-  #endif  /* 10.5-10.7 && clang */
-
   #include_next <IOKit/storage/IOCDTypes.h>
-
-  #if __MPLS_SDK_MAJOR < 1080 && defined(__clang__)
-    #pragma clang diagnostic pop
-  #endif  /* 10.5-10.7 && clang */
-
 #endif
