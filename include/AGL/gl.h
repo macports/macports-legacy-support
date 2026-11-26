@@ -26,7 +26,7 @@
 #include <_macports_extras/sdkversion.h>
 
 #if __MPLS_SDK_MAJOR < 1050
-#include <_macports_extras/tiger_only/AGL/gl.h>
+#include <_macports_extras/10.4/AGL/gl.h>
 #else
 #include_next <AGL/gl.h>
 #endif

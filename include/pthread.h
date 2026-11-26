@@ -47,7 +47,7 @@ __MP__END_DECLS
 /* If necessary, duplicate the 10.4 code mishandled with _DARWIN_C_SOURCE */
 #if __MPLS_DARWIN_C_SOURCE_TIGER_POSIX_XOPEN
 
-#include <_macports_extras/tiger_darwin_c_source/pthread.h>
+#include <_macports_extras/darwin_c/pthread.h>
 
 #endif /* __MPLS_DARWIN_C_SOURCE_TIGER_POSIX_XOPEN */
 

@@ -69,7 +69,7 @@
 #endif /* __MPLS_SDK_MAJOR */
 
 #if defined(__MPLS_SDK_MAJOR) && __MPLS_SDK_MAJOR < 1050
-#include <_macports_extras/tiger_only/AvailabilityInternal.h>
+#include <_macports_extras/10.4/AvailabilityInternal.h>
 #else
 #include_next <AvailabilityInternal.h>
 #endif

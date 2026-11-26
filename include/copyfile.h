@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2024
+ * Copyright (c) 2026 Frederick H. G. Wright II <fw@fwright.net>
  *
  * Permission to use, copy, modify, and distribute this software for any
  * purpose with or without fee is hereby granted, provided that the above
@@ -26,7 +26,7 @@
 #if __MPLS_SDK_SUPPORT_COPYFILE_TIGER__
 
 /* The 10.4 SDK lacks copyfile.h, so we provide a substitute. */
-#include <_macports_extras/tiger_only/copyfile.h>
+#include <_macports_extras/10.4/copyfile.h>
 
 /* Additional defs from the 10.5 copyfile.h */
 
