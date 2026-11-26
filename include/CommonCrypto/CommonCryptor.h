@@ -24,7 +24,7 @@
 
 #if __MPLS_SDK_MAJOR < 1050
 
-#include <_macports_extras/tiger_only/CommonCrypto/CommonCryptor.h>
+#include <_macports_extras/10.4/CommonCrypto/CommonCryptor.h>
 
 #else  /* __MPLS_SDK_MAJOR >= 1050 */
 
