@@ -26,12 +26,14 @@ REVFILE="$TSTDIR/revheaders.h"
 FILTERS='^_macports_extras'
 # AvailabilityInternal.h (the name says it)
 FILTERS+='|AvailabilityInternal.h'
+# And a couple more like it
+FILTERS+='|AvailabilityInternalPrivate.h|AvailabilityProhibitedInternal.h'
 # Headers with a leading underscore, which are private to specific uses
 FILTERS+='|/_'
 # MacportsLegacySupport.h, which is our "configuration" header
 FILTERS+='|MacportsLegacySupport.h'
-# Framework headers under CoreFoundation, IOKit, OpenGL, and AGL
-FILTERS+='|CoreFoundation/|IOKit/|OpenGL/|AGL/'
+# Framework headers under CarbonCore, CoreFoundation, IOKit, OpenGL, and AGL
+FILTERS+='|CarbonCore|CoreFoundation/|IOKit/|OpenGL/|AGL/'
 # The 10.5-internal-only available.h
 FILTERS+='|available.h'
 # sys/attr.h requires other headers that it doesn't include
@@ -40,6 +42,10 @@ FILTERS+='|sys/attr.h'
 FILTERS+='|Xplugin.h'
 # Subsidiary headers of sys/ucontext.h, which we shouldn't test directly
 FILTERS+='|i386/ucontext.h|mach/i386/thread_status.h|ppc/ucontext.h'
+# Miscellaneous subsidiary headers
+FILTERS+='|dispatch/base.h|os/availability.h|os/base.h'
+# A dummy file
+FILTERS+='|.keepme'
 
 # Headers without .h are C++-only, and not legal in basic-C builds.
 CPPFILTER='[.]h$'
