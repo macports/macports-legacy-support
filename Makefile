@@ -109,13 +109,6 @@ ALLLDFLAGS      := $(ARCHFLAGS) $(XLDFLAGS) $(LDFLAGS)
 TEST_ARGS       ?=
 NOADDSYMS       ?=
 
-# Make sure we have arch spec for symbol library
-ifneq ($(strip $(ARCHS)),)
-  LIBARCHS      := $(ARCHS)
-else
-  LIBARCHS      := $$(lipo -archs $(BUILDDLIBPATH))
-endif
-
 # Setup for possible multiarch test running
 ifneq ($(strip $(ARCHS)),)
   ifndef TESTARCHS
@@ -348,7 +341,7 @@ SYMTEST          := cmpsyms
 SYMTESTSH        := $(MANTESTPREFIX)$(SYMTEST).sh
 $(MANRUNPREFIX)$(SYMTEST): $(SYMTESTSH) $(BUILDDLIBPATH) $(BUILDSYMLIBPATH)
 	TMPROOT=$(SYMLIBTMPDIR) $(SYMTESTSH) \
-	    $(BUILDDLIBPATH) $(BUILDSYMLIBPATH) $(SYMLIBCSRC) $(LIBARCHS)
+	    $(BUILDDLIBPATH) $(BUILDSYMLIBPATH) $(SYMLIBCSRC) $(ARCHS)
 
 # C standard for tests
 TESTCSTD         := c99
@@ -491,10 +484,10 @@ $(BUILDSLIBPATH): $(SOBJLIST) | $(BUILDLIBDIR)
 # that it's created by the same script that creates the others.
 
 $(SYMLIBTMPALL): $(BUILDDLIBPATH) | $(SYMLIBTMPDIR)
-	$(SYMLIBTOOL) $^ $(SYMLIBTMPROOT) $(LIBARCHS)
+	$(SYMLIBTOOL) $^ $(SYMLIBTMPROOT) $(ARCHS)
 
 $(SYMLIBCSRC): $(SYMLIBTMPALL)
-	$(SYM2CTOOL) $(SYMLIBTMPROOT) $(SYMLIBCSRC) $(LIBARCHS)
+	$(SYM2CTOOL) $(SYMLIBTMPROOT) $(SYMLIBCSRC) $(ARCHS)
 
 $(SYMLIBOBJ): $(SYMLIBCSRC)
 	$(CC) -fno-builtin -c $(ALLCFLAGS) $(DLIBCFLAGS) $^ -o $@
@@ -569,6 +562,44 @@ $(patsubst %.o,%.S,$(MANTESTOBJS_CPP)): \
     $(TESTBINDIR)/%.S: $(MANTESTDIR)/%.cpp $(ALLHEADERS) | $(TESTBINDIR)
 	$(CXX) -S -I$(SRCINCDIR) $(ALLCXXFLAGS) $< -o $@
 
+# Rules to make preprocessor expansions from tests (not used in normal builds)
+
+$(patsubst %.o,%.etxt,$(TESTOBJS_C)): $(TESTBINDIR)/%.etxt: $(TESTDIR)/%.c \
+    $(ALLHEADERS) | $(TESTBINDIR)
+	$(CC) -E -std=$(TESTCSTD) -I$(SRCINCDIR) $(TESTCFLAGS) $< -o $@
+
+$(patsubst %.o,%.dmtxt,$(TESTOBJS_C)): $(TESTBINDIR)/%.dmtxt: $(TESTDIR)/%.c \
+    $(ALLHEADERS) | $(TESTBINDIR)
+	$(CC) -E -dM -std=$(TESTCSTD) -I$(SRCINCDIR) $(TESTCFLAGS) $< -o $@
+
+$(patsubst %.o,%.etxt,$(XTESTOBJS_NGL)): \
+    $(TESTBINDIR)/%.etxt: $(XTESTDIR)/%.c $(ALLHEADERS) | $(TESTBINDIR)
+	$(CC) -E -std=$(TESTCSTD) -fno-builtin -I$(SRCINCDIR) $(TESTCFLAGS) $< -o $@
+
+$(patsubst %.o,%.dmtxt,$(XTESTOBJS_NGL)): \
+    $(TESTBINDIR)/%.dmtxt: $(XTESTDIR)/%.c $(ALLHEADERS) | $(TESTBINDIR)
+	$(CC) -E -dM -std=$(TESTCSTD) -fno-builtin -I$(SRCINCDIR) $(TESTCFLAGS) \
+	$< -o $@
+
+$(patsubst %.o,%.etxt,$(XTESTOBJS_GL)): \
+    $(TESTBINDIR)/%.etxt: $(XTESTDIR)/%.c $(ALLHEADERS) | $(TESTBINDIR)
+	$(CC) -E -std=$(TESTCSTD) -I$(SRCINCDIR) $(TESTCFLAGS) -Wno-undef $< -o $@
+
+$(patsubst %.o,%.dmtxt,$(XTESTOBJS_GL)): \
+    $(TESTBINDIR)/%.dmtxt: $(XTESTDIR)/%.c $(ALLHEADERS) | $(TESTBINDIR)
+	$(CC) -E -dM -std=$(TESTCSTD) -I$(SRCINCDIR) $(TESTCFLAGS) -Wno-undef \
+	$< -o $@
+
+$(patsubst %.o,%.sdmtxt,$(TESTOBJS_C) $(XTESTOBJS_C)): \
+    $(TESTBINDIR)/%.sdmtxt: $(TESTBINDIR)/%.dmtxt
+	sort $< -o $@
+
+$(patsubst $(TESTBINPREFIX)%,hdrs_%,$(TESTPRGS)): \
+	hdrs_%: $(TESTBINPREFIX)%.etxt $(TESTBINPREFIX)%.sdmtxt
+
+$(patsubst $(XTESTBINPREFIX)%,xhdrs_%,$(XTESTPRGS)): \
+	xhdrs_%: $(XTESTBINPREFIX)%.etxt $(XTESTBINPREFIX)%.sdmtxt
+
 # Rules for test executables
 
 $(TESTPRGS): %: %.o $(BUILDDLIBPATH)
@@ -618,10 +649,10 @@ $(TIGERBLDULIBPTH): $(TIGERLUOBJS) | $(BUILDLIBDIR)
 	$(TIGERLDCC) $(TIGERULIBFLAGS) $(ALLLDFLAGS) $(TIGERLUOBJS) -o $@
 
 $(TSYMLIBTMPALL): $(TIGERBLDULIBPTH) $(BUILDDLIBPATH)
-	$(SYMLIBTOOL) $< $(TSYMLIBTMPROOT) $(LIBARCHS)
+	$(SYMLIBTOOL) $< $(TSYMLIBTMPROOT) $(ARCHS)
 
 $(TSYMLIBCSRC): $(TSYMLIBTMPALL)
-	$(SYM2CTOOL) $(TSYMLIBTMPROOT) $(TSYMLIBCSRC) $(LIBARCHS)
+	$(SYM2CTOOL) $(TSYMLIBTMPROOT) $(TSYMLIBCSRC) $(ARCHS)
 
 $(TSYMLIBOBJ): $(TSYMLIBCSRC)
 	$(CC) -fno-builtin -c $(ALLCFLAGS) $(DLIBCFLAGS) $^ -o $@

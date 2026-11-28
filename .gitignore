@@ -7,3 +7,9 @@ tst_data
 tbin
 tlbin
 symlibtmp
+
+bin_*
+lib_*
+xlib_*
+tst_data_*
+tbin_*

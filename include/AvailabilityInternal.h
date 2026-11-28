@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2025 Frederick H. G. Wright II <fw@fwright.net>
+ * Copyright (c) 2026 Frederick H. G. Wright II <fw@fwright.net>
  *
  * Permission to use, copy, modify, and distribute this software for any
  * purpose with or without fee is hereby granted, provided that the above
@@ -46,6 +46,9 @@
  * __MPLS_SDK_MAJOR.  Since we know that a 10.4 AvailabilityMacros.h would
  * never include its nonexistent Availability.h, it's safe to apply the
  * non-10.4 treatment in that case.
+ *
+ * Additionally, we employ the availability fix mechanism in
+ * CompilerProperties.h.
  */
 
 /* Do our SDK-related setup */
@@ -80,5 +83,8 @@
 #undef __has_include
 #undef __MPLS_DUMMY_HAS_BUILTIN_AVAIL_INT
 #endif
+
+#define __MPLS_FIX_AVAILABILITY 1
+#include <_macports_extras/CompilerProperties.h>
 
 #endif /* _MACPORTS_AVAILABILITY_INTERNAL_H_ */

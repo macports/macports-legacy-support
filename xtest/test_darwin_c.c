@@ -75,6 +75,7 @@ int strndup = 0;
 #endif /* __DARWIN_C_LEVEL < 200809L */
 #if __DARWIN_C_LEVEL < __DARWIN_C_FULL
 int memmem = 0;
+int timingsafe_bcmp = 0;
 #endif /* __DARWIN_C_LEVEL < __DARWIN_C_FULL */
 
 /* strings.h */
