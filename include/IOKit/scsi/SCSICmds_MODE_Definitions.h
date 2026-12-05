@@ -26,11 +26,10 @@
  * updated, the current treatment will need to be extended.  This won't be
  * known until the next SDK becomes available.
  *
- * Also, his header (prior to SDK 27) mistakenly uses #if KERNEL when it should
+ * Also, this header (prior to SDK 27) mistakenly uses #if KERNEL when it should
  * be using #ifdef.  This results in some "undefined" warnings.  So we try to
  * disable that warning around the include[_next], but "diagnostic push/pop" is
  * unavailable in early GCCs, where we're stuck with it.
-
  */
 
 /* Do our SDK-related setup */
