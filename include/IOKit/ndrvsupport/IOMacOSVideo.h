@@ -26,15 +26,25 @@
  * updated, the current treatment will need to be extended.  This won't be
  * known until the next SDK becomes available.
  *
+ * Also, this header mistakenly uses #if __LP64__ when it should be using
+ * #ifdef.  This results in some "undefined" warnings.  So we try to
+ * disable that warning around the include[_next], but "diagnostic push/pop" is
+ * unavailable in early GCCs, where we're stuck with it.
+ *
  * Additionally, in all SDK versions, some definitions use multicharacter
  * literals, which provokes a warning from GCC 4.9+, so we disable that.
  */
 
-#if !defined(__clang__) && defined(__GNUC__) \
-    && (__GNUC__ >= 5 || (__GNUC__ == 4 && __GNUC_MINOR__ >= 9))
+#if defined(__clang__)
+  #pragma clang diagnostic push
+  #pragma clang diagnostic ignored "-Wundef"
+  #define __MPLS_NEED_POP_IOMACOSVIDEO_CLANG
+#elif defined(__GNUC__) \
+      && (__GNUC__ >= 5 || (__GNUC__ == 4 && __GNUC_MINOR__ >= 9))
   #pragma GCC diagnostic push
+  #pragma GCC diagnostic ignored "-Wundef"
   #pragma GCC diagnostic ignored "-Wmultichar"
-  #define __MPLS_NEED_POP_IOMACOSVIDEO
+  #define __MPLS_NEED_POP_IOMACOSVIDEO_GCC
 #endif
 
 #if __MPLS_SDK_MAJOR < 1060
@@ -48,7 +58,11 @@
   #include_next <IOKit/ndrvsupport/IOMacOSVideo.h>
 #endif
 
-#ifdef __MPLS_NEED_POP_IOMACOSVIDEO
+#ifdef __MPLS_NEED_POP_IOMACOSVIDEO_CLANG
+  #pragma clang diagnostic pop
+  #undef __MPLS_NEED_POP_IOMACOSVIDEO_CLANG
+#endif
+#ifdef __MPLS_NEED_POP_IOMACOSVIDEO_GCC
   #pragma GCC diagnostic pop
-  #undef __MPLS_NEED_POP_IOMACOSVIDEO
+  #undef __MPLS_NEED_POP_IOMACOSVIDEO_GCC
 #endif
