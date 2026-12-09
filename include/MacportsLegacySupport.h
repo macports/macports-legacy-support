@@ -486,4 +486,7 @@
 #define __MPLS_SDK_SUPPORT_TS_BCMP__         (__MPLS_SDK_MAJOR < 101200)
 #define __MPLS_LIB_SUPPORT_TS_BCMP__         (__MPLS_TARGET_OSVER < 101200)
 
+/* RPP_STDIN in readpassphrase() */
+#define __MPLS_LIB_SUPPORT_RPP_STDIN__       (__MPLS_TARGET_OSVER < 101200)
+
 #endif /* _MACPORTS_LEGACYSUPPORTDEFS_H_ */

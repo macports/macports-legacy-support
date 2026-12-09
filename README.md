@@ -77,6 +77,11 @@ Wrapped headers and replaced functions are:
     <td>OSX10.11</td>
   </tr>
   <tr>
+    <td><code>readpassphrase.h</code></td>
+    <td>Adds <code>RPP_STDIN</code> option to <code>readpassphrase</code></td>
+    <td>OSX10.11</td>
+  </tr>
+  <tr>
     <td rowspan="3"><code>stdio.h</code></td>
     <td>Adds <code>dprintf</code>, <code>vdprintf</code>, <code>getline</code>, and <code>getdelim</code> functions</td>
     <td>OSX10.6</td>
